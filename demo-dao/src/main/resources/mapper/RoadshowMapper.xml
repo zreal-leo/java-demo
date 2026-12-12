@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="dev.javademo.dao.RoadshowMapper">
+    <resultMap id="roadshow" type="dev.javademo.dao.domain.Roadshow">
+        <constructor>
+            <idArg column="id" javaType="java.lang.Long"/>
+            <arg column="title" javaType="java.lang.String"/>
+            <arg column="organizer_code" javaType="java.lang.String"/>
+            <arg column="starts_at" javaType="java.time.LocalDateTime"/>
+        </constructor>
+    </resultMap>
+
+    <sql id="filter">
+        <where>
+            <if test="titlePattern != null">
+                LOWER(title) LIKE #{titlePattern} ESCAPE '!'
+            </if>
+        </where>
+    </sql>
+
+    <select id="findById" resultMap="roadshow">
+        SELECT id, title, organizer_code, starts_at FROM roadshow WHERE id = #{id}
+    </select>
+
+    <select id="findPage" resultMap="roadshow">
+        SELECT id, title, organizer_code, starts_at FROM roadshow
+        <include refid="filter"/>
+        ORDER BY starts_at, id
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <select id="count" resultType="long">
+        SELECT COUNT(*) FROM roadshow
+        <include refid="filter"/>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO roadshow (title, organizer_code, starts_at)
+        VALUES (#{title}, #{organizerCode}, #{startsAt})
+    </insert>
+
+    <insert id="insertCreatedAudit">
+        INSERT INTO roadshow_audit (roadshow_id, event_type)
+        VALUES (#{roadshowId}, 'CREATED')
+    </insert>
+</mapper>

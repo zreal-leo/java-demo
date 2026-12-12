@@ -1,0 +1,28 @@
+server:
+  address: 127.0.0.1
+  port: 8087
+
+spring:
+  application:
+    name: java-demo
+  datasource:
+    url: jdbc:h2:mem:java_demo;MODE=MySQL
+    username: sa
+  cloud:
+    openfeign:
+      client:
+        config:
+          organizer-catalog:
+            connectTimeout: 1000
+            readTimeout: 1000
+
+mybatis:
+  # Mapper XML 位于 DAO 依赖的 JAR 内，按整个运行时类路径查找。
+  mapper-locations: classpath*:mapper/*.xml
+
+eureka:
+  client:
+    enabled: false
+    jersey:
+      # Eureka Server 带入了 Jersey，但这个 Demo 统一使用 Spring RestClient 与注册中心通信。
+      enabled: false
