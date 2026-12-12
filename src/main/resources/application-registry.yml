@@ -1,0 +1,17 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: demo-registry
+
+eureka:
+  instance:
+    # 与 defaultZone 的主机名一致，单节点注册中心才不会将自己当成复制对端。
+    hostname: 127.0.0.1
+  client:
+    enabled: true
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://127.0.0.1:8761/eureka/

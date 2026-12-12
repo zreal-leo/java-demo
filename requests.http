@@ -21,3 +21,6 @@ GET {{baseUrl}}/api/roadshows?page=0
 
 ### 路演不存在，预期 404
 GET {{baseUrl}}/api/roadshows/9999
+
+### Feign 主办方查询，先启动 provider 与 feign 或 discovery
+GET {{baseUrl}}/api/roadshows/1/organizer

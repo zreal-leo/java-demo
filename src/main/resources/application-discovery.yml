@@ -1,0 +1,13 @@
+demo:
+  # 空地址让 Feign 通过服务名查询 Eureka 注册的实例。
+  catalog-url: ""
+
+eureka:
+  client:
+    enabled: true
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: http://127.0.0.1:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1

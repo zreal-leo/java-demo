@@ -38,3 +38,45 @@ java -jar target/java-demo-1.0.0-SNAPSHOT.jar
 ```
 
 日常改完先跑 `test`。交付前用 `clean verify` 从干净状态编译、测试并打包。停止开发进程后启动 JAR，再用请求样例做一次回归。
+
+## 4. 按需练习中间件
+
+本分支用同一条路演业务串起扩展练习。默认启动仍使用 H2，可单独激活各项 Profile。
+
+| 练习 | 原项目参考 | Demo 入口 |
+| --- | --- | --- |
+| Feign 和 Eureka | `livecenter` 的 `AiAvatarJoinMeetingApi` 和 `livecenter-web/pom.xml` | [OrganizerClient](src/main/java/dev/javademo/catalog/OrganizerClient.java)、[Eureka 配置](src/main/resources/application-discovery.yml) |
+| Redis | `articlecenter` 的 `CacheConfig` | [RedisCacheConfig](src/main/java/dev/javademo/infrastructure/RedisCacheConfig.java) |
+| RabbitMQ | `articlecenter` 的 `article-web/pom.xml` 声明了 Rabbit binder，`ArticleApplication` 排除了 Rabbit 自动配置 | [RoadshowMessaging](src/main/java/dev/javademo/infrastructure/RoadshowMessaging.java) 使用 `RabbitTemplate` 演示发布和消费 |
+| 定时任务 | `livecenter` 的 `AiAvatarJob` 使用 XXL-Job | [RoadshowCountJob](src/main/java/dev/javademo/infrastructure/RoadshowCountJob.java) 使用 `@Scheduled` 在应用内触发统计 |
+
+### Feign 和 Eureka
+
+先执行 `sh ./mvnw clean package`。Windows PowerShell 对应 `.\mvnw.cmd clean package`。以下每条 `java -jar` 命令在单独终端运行。
+
+用固定地址练习 Feign 时，依次启动主办方服务和路演服务。
+
+```sh
+java -jar target/java-demo-1.0.0-SNAPSHOT.jar --spring.profiles.active=provider
+java -jar target/java-demo-1.0.0-SNAPSHOT.jar --spring.profiles.active=feign
+```
+
+在 [requests.http](requests.http) 执行主办方查询，观察路演服务怎样把数据库里的 `organizerCode` 传给 Feign。停止主办方服务后再请求一次，可以看到路演服务返回 HTTP 502。
+
+练习服务发现时，停止上面的进程，再依次启动以下三种角色。
+
+```sh
+java -jar target/java-demo-1.0.0-SNAPSHOT.jar --spring.profiles.active=registry
+java -jar target/java-demo-1.0.0-SNAPSHOT.jar --spring.profiles.active=provider,discovery
+java -jar target/java-demo-1.0.0-SNAPSHOT.jar --spring.profiles.active=discovery
+```
+
+在 `http://127.0.0.1:8761` 等待 `ORGANIZER-CATALOG` 显示 `UP`，再启动第三条命令并查询主办方。这个 Profile 下 Feign 按 `organizer-catalog` 服务名找实例。
+
+### Redis、RabbitMQ 和定时任务
+
+Redis 或 RabbitMQ 使用你已有的本地服务。可通过 Spring Boot 环境变量覆盖地址和账号，例如 `SPRING_DATA_REDIS_HOST`、`SPRING_RABBITMQ_HOST` 或 `SPRING_RABBITMQ_USERNAME`。
+
+- `--spring.profiles.active=redis` 使用 `127.0.0.1:6379`。请求 `GET /api/roadshows/1` 后，用 `redis-cli --scan --pattern "java-demo:*:roadshows::1"` 找到缓存键，再用 `redis-cli TTL` 加上该键查看剩余时间。查询方法上的 `@Cacheable` 按路演 ID 缓存 5 分钟。每次启动使用独立前缀，以匹配本次运行的 H2 数据。
+- `--spring.profiles.active=rabbit` 使用 `127.0.0.1:5672`。发起新建路演请求，数据库提交后消息进入 `java-demo.roadshow.created`，消费时输出对应 ID。发送失败会记录日志。
+- `--spring.profiles.active=jobs` 每隔 30 秒在日志输出路演总数。可加 `--demo.jobs.interval=PT5S` 缩短观察时间。
