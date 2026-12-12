@@ -1,0 +1,23 @@
+@baseUrl = http://127.0.0.1:8087
+
+### 分页查询，预期 200，total 为 1
+GET {{baseUrl}}/api/roadshows?keyword=java&page=1&size=10
+
+### 查询单条路演，预期 200
+GET {{baseUrl}}/api/roadshows/1
+
+### 新建路演，预期 201，Location 指向新资源
+POST {{baseUrl}}/api/roadshows
+Content-Type: application/json
+
+{
+  "title": "Spring MVC Practice",
+  "organizerCode": "frontend",
+  "startsAt": "2027-02-01T10:00:00"
+}
+
+### 参数校验失败，预期 400
+GET {{baseUrl}}/api/roadshows?page=0
+
+### 路演不存在，预期 404
+GET {{baseUrl}}/api/roadshows/9999
