@@ -2,6 +2,8 @@
 
 用同一条路演业务跑一遍 Java 项目的开发流程。项目使用 JDK 27、Spring Boot、MyBatis、H2 和 Maven。单模块用包组织分层，`articlecenter` 和 `livecenter` 里的 `web`、`service`、`dao` 模块可以按同样的职责去找。
 
+先看[技术导读](TECHNOLOGY.md)，了解每项技术的用途和对应的代码入口。
+
 ## 1. 启动并发请求
 
 准备 JDK 27，确认 `java -version` 和 Maven Wrapper 的 `-v` 显示的是同一个版本。macOS 上在项目根目录运行以下命令，Windows PowerShell 上把 `sh ./mvnw` 换成 `.\mvnw.cmd`。
