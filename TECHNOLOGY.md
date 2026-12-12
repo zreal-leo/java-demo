@@ -6,7 +6,7 @@
 
 | 技术 | 在这个项目里的作用 | 代码入口 |
 | --- | --- | --- |
-| Java 27、JDK、JVM | Java 是语言。JDK 提供编译器和运行工具，JVM 执行编译后的字节码。Maven 把应用打包成可用 `java -jar` 启动的 JAR。 | [pom.xml](pom.xml) 的 `java.version) |
+| Java 27、JDK、JVM | Java 是语言。JDK 提供编译器和运行工具，JVM 执行编译后的字节码。Maven 把应用打包成可用 `java -jar` 启动的 JAR。 | [pom.xml](pom.xml) 的 `java.version` |
 | Maven、Maven Wrapper | `pom.xml` 和前端的 `package.json` 都声明依赖。Maven 还管理编译、测试和打包，Wrapper 让项目使用指定的 Maven 版本。 | [pom.xml](pom.xml)、[Wrapper 配置](.mvn/wrapper/maven-wrapper.properties) |
 | Spring Boot | 从 `main` 启动应用，按依赖和配置自动装配组件，并启动内置 HTTP 服务器。端口和数据库连接由 YAML 配置。 | [JavaDemoApplication](src/main/java/dev/javademo/JavaDemoApplication.java)、[application.yml](src/main/resources/application.yml) |
 | Spring MVC、Jakarta Validation | Controller 类似服务端的路由处理器。Spring MVC 把 URL 参数和 JSON 请求体绑定到 Java 入参。校验注解检查必填、格式和范围，非法输入返回 HTTP 400。 | [RoadshowController](src/main/java/dev/javademo/web/RoadshowController.java)、[CreateRoadshowRequest](src/main/java/dev/javademo/api/CreateRoadshowRequest.java)、[ApiExceptionHandler](src/main/java/dev/javademo/web/ApiExceptionHandler.java) |

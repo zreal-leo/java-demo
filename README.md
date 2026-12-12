@@ -2,7 +2,7 @@
 
 用同一条路演业务跑一遍 Java 项目的开发流程。项目使用 JDK 27、Spring Boot、MyBatis、H2 和 Maven。单模块用包组织分层，`articlecenter` 和 `livecenter` 里的 `web`、`service`、`dao` 模块可以按同样的职责去找。
 
-先看[技术导读](TECHNOLOGY.md)，了解每项技术的用途和对应的代码入口。
+按[学习路线](LEARNING.md)从启动、读接口练到改需求和验证交付。遇到具体技术时，可以查[技术导读](TECHNOLOGY.md)和对应代码。
 
 ## 1. 启动并发请求
 
