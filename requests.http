@@ -1,7 +1,7 @@
 @baseUrl = http://127.0.0.1:8087
 
 ### 分页查询，预期 200，total 为 1
-GET {{baseUrl}}/api/roadshows?keyword=java&page=1&size=10
+GET {{baseUrl}}/api/roadshows
 
 ### 查询单条路演，预期 200
 GET {{baseUrl}}/api/roadshows/1

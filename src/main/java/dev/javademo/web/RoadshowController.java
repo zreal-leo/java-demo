@@ -35,6 +35,9 @@ class RoadshowController {
             @RequestParam(defaultValue = "1") @Positive int page,
             @RequestParam(defaultValue = "10") @Positive @Max(100) int size
     ) {
+
+        System.out.println("keyword: " + keyword + ", page: " + page + ", size: " + size);
+
         return ApiResult.success(roadshows.list(keyword, page, size));
     }
 
