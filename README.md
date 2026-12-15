@@ -16,7 +16,7 @@ sh ./mvnw spring-boot:run
 
 ## 2. 调试一条列表请求
 
-在 IDE 中打开根目录的 `pom.xml`，用 JDK 27 调试 [JavaDemoApplication](src/main/java/dev/javademo/JavaDemoApplication.java)。如果终端还在运行服务，先停止它。给 Controller 和 Service 的 `list` 方法打断点，再发一次列表请求。
+在 IDE 中打开根目录的 `pom.xml`，用 JDK 27 调试 [JavaDemoApplication](src/main/java/dev/javademo/JavaDemoApplication.java)。首次配置和 IDEA 运行方式见 [IDE.md](IDE.md)。如果终端还在运行服务，先停止它。给 Controller 和 Service 的 `list` 方法打断点，再发一次列表请求。
 
 | 位置 | 看什么 |
 | --- | --- |

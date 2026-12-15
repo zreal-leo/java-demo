@@ -10,13 +10,13 @@
 
 ## 1. 跑起来并建立基线
 
-在 `main` 按 [README](README.md) 启动。看 `java -version` 和 Wrapper 的 `-v`，确认终端和 Maven 都用 JDK 27。打开 [pom.xml](pom.xml) 找 Java 版本与依赖，在 [application.yml](src/main/resources/application.yml) 找端口和 H2 数据源。
+在 `main` 按 [README](README.md) 启动。看 `java -version` 和 Wrapper 的 `-v`，确认终端和 Maven 都用 JDK 27。打开 [pom.xml](pom.xml) 找 Java 版本与依赖，在 [application.yml](src/main/resources/application.yml) 找端口和 H2 数据源。IDEA 中配置项目 SDK、区分运行按钮与 Maven 命令见 [IDE.md](IDE.md)。
 
 用 [requests.http](requests.http) 发列表、详情和创建，再试参数错误与查无数据。对照 HTTP 状态码和 JSON 里的业务 `code`。开新一轮练习时重启服务，内存 H2 会重新载入 [data.sql](src/main/resources/data.sql) 的两条数据。
 
 ## 2. 调试一次列表查询，边读边补 Java
 
-从前端熟悉的请求开始。在 IDE 给 `list` 打断点，发送 `GET /api/roadshows?keyword=java&page=1&size=1`。跟着下面四步走。
+从前端熟悉的请求开始。在 IDE 给 `list` 打断点，发送 `GET /api/roadshows?keyword=java&page=1&size=1`。跟着下面四步走。启动与请求的完整调用顺序、MyBatis 执行 SQL 的过程见[技术导读](TECHNOLOGY.md)。
 
 1. **Controller** 用 `@RequestParam` 绑定 Query 和默认值，再做参数校验。找构造函数，看 Spring 如何把 `@Service` 管理的 Bean 注入进去。接着对照创建接口的 `@RequestBody` 和 `@Valid`。[RoadshowController](src/main/java/dev/javademo/web/RoadshowController.java)
 2. **Service** 把 `page` 和 `size` 算成 `offset`，处理空关键词并转义 `LIKE` 的通配符。单步看输入如何变成 Mapper 的参数。[RoadshowService](src/main/java/dev/javademo/service/RoadshowService.java)
